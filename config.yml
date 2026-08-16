@@ -43,6 +43,10 @@ hosts:
     address: ${HOMEPAGE_ADDRESS}
     deploy_dir: /opt/apps
 
+  - name: codeserver
+    address: ${CODESERVER_ADDRESS}
+    deploy_dir: /opt/apps
+
 repos:
   - name: homelab-deployments
     url: git@github.com:jancernik/homelab-deployments.git
@@ -127,3 +131,9 @@ projects:
       - sync-icons.sh
       - config
       - icons
+
+  - name: codeserver
+    repo: homelab-deployments
+    repo_subdir: codeserver
+    targets:
+      - codeserver

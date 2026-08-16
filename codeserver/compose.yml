@@ -1,0 +1,11 @@
+services:
+  codeserver:
+    container_name: codeserver
+    image: codercom/code-server:latest
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    volumes:
+      - /srv/codeserver/config:/home/coder/.config/code-server
+      - /srv/codeserver/data:/home/coder/.local/share/code-server
+      - /srv/codeserver/projects:/home/coder/project
