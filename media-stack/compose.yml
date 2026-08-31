@@ -67,6 +67,22 @@ services:
       - /mnt/data:/data
       - /mnt/data/usenet/music:/downloads
 
+  slskd:
+    <<: *common
+    container_name: slskd
+    image: slskd/slskd:latest
+    ports:
+      - 5030:5030
+      - 50300:50300
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_DOWNLOADS_DIR=/downloads
+      - SLSKD_SHARED_DIR=/music
+    volumes:
+      - /srv/slskd:/app
+      - /mnt/data/downloads/music:/downloads
+      - /mnt/data/media/music:/music:ro
+
   bazarr:
     <<: *common
     container_name: bazarr
