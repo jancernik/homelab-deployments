@@ -10,8 +10,8 @@ services:
     <<: *common
     container_name: immich-server
     image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION?}
-    devices:
-      - /dev/dri:/dev/dri
+    # devices:
+    #   - /dev/dri:/dev/dri
     ports:
       - 2283:2283
     volumes:
