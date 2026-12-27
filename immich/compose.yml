@@ -41,7 +41,7 @@ services:
   database:
     <<: *common
     container_name: database
-    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     volumes:
       - /srv/immich/database:/var/lib/postgresql/data
     environment:
